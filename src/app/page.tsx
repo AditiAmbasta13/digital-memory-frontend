@@ -1,65 +1,268 @@
-import Image from "next/image";
+"use client";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { api } from "@/lib/api";
 
-export default function Home() {
+interface Stats {
+  total_documents: number;
+  processed_documents: number;
+  graph_nodes: number;
+  graph_edges: number;
+}
+
+interface ContentItem {
+  id: number;
+  title: string;
+  content_type: string;
+  processed: boolean;
+  created_at: string;
+  concept_count: number;
+  summary_preview: string | null;
+}
+
+export default function Dashboard() {
+  const [stats, setStats] = useState<Stats | null>(null);
+  const [recentContent, setRecentContent] = useState<ContentItem[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function load() {
+      try {
+        const [s, c] = await Promise.all([
+          api.stats().catch(() => null),
+          api.listContent().catch(() => []),
+        ]);
+        setStats(s);
+        setRecentContent(c.slice(0, 5));
+      } catch (e) {
+        console.error(e);
+      } finally {
+        setLoading(false);
+      }
+    }
+    load();
+  }, []);
+
+  const statCards = [
+    { label: "Documents", value: stats?.total_documents ?? 0, icon: "📄", color: "#00d2ff" },
+    { label: "Processed", value: stats?.processed_documents ?? 0, icon: "✅", color: "#00f5d4" },
+    { label: "Graph Nodes", value: stats?.graph_nodes ?? 0, icon: "🔵", color: "#7b2ff7" },
+    { label: "Connections", value: stats?.graph_edges ?? 0, icon: "🔗", color: "#ff6b9d" },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div>
+      {/* Header */}
+      <div style={{ marginBottom: 40 }}>
+        <h1 style={{ fontSize: 32, fontWeight: 800, margin: 0, lineHeight: 1.2 }}>
+          Welcome to <span className="gradient-text">Digital Memory</span>
+        </h1>
+        <p style={{ color: "var(--text-secondary)", fontSize: 16, marginTop: 8 }}>
+          Your AI-powered knowledge management system
+        </p>
+      </div>
+
+      {/* Stats Grid */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(4, 1fr)",
+          gap: 20,
+          marginBottom: 40,
+        }}
+      >
+        {statCards.map((card, i) => (
+          <div
+            key={i}
+            className="glass-card"
+            style={{
+              padding: 24,
+              position: "relative",
+              overflow: "hidden",
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            <div
+              style={{
+                position: "absolute",
+                top: -20,
+                right: -20,
+                width: 80,
+                height: 80,
+                borderRadius: "50%",
+                background: card.color,
+                opacity: 0.06,
+              }}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <div style={{ fontSize: 28, marginBottom: 8 }}>{card.icon}</div>
+            <div
+              style={{
+                fontSize: 36,
+                fontWeight: 800,
+                color: card.color,
+                lineHeight: 1,
+              }}
+            >
+              {loading ? <div className="shimmer" style={{ width: 60, height: 36 }} /> : card.value}
+            </div>
+            <div
+              style={{
+                fontSize: 13,
+                color: "var(--text-secondary)",
+                marginTop: 6,
+                fontWeight: 500,
+              }}
+            >
+              {card.label}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Quick Actions + Recent Content */}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
+        {/* Quick Actions */}
+        <div className="glass-card" style={{ padding: 28 }}>
+          <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 20, margin: "0 0 20px" }}>
+            ⚡ Quick Actions
+          </h2>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <Link href="/upload" style={{ textDecoration: "none" }}>
+              <div
+                className="gradient-border"
+                style={{
+                  padding: 16,
+                  background: "var(--bg-card)",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 12,
+                  transition: "transform 0.2s",
+                }}
+              >
+                <span style={{ fontSize: 24 }}>📤</span>
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: 14 }}>Upload Content</div>
+                  <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>
+                    Add PDFs, articles, or notes
+                  </div>
+                </div>
+              </div>
+            </Link>
+            <Link href="/graph" style={{ textDecoration: "none" }}>
+              <div
+                className="gradient-border"
+                style={{
+                  padding: 16,
+                  background: "var(--bg-card)",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 12,
+                  transition: "transform 0.2s",
+                }}
+              >
+                <span style={{ fontSize: 24 }}>🧠</span>
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: 14 }}>Explore Knowledge Graph</div>
+                  <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>
+                    Visualize connections between ideas
+                  </div>
+                </div>
+              </div>
+            </Link>
+            <Link href="/search" style={{ textDecoration: "none" }}>
+              <div
+                className="gradient-border"
+                style={{
+                  padding: 16,
+                  background: "var(--bg-card)",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 12,
+                  transition: "transform 0.2s",
+                }}
+              >
+                <span style={{ fontSize: 24 }}>🔍</span>
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: 14 }}>Semantic Search</div>
+                  <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>
+                    Search your knowledge naturally
+                  </div>
+                </div>
+              </div>
+            </Link>
+          </div>
         </div>
-      </main>
+
+        {/* Recent Content */}
+        <div className="glass-card" style={{ padding: 28 }}>
+          <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 20, margin: "0 0 20px" }}>
+            📋 Recent Content
+          </h2>
+          {loading ? (
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="shimmer" style={{ height: 56, borderRadius: 10 }} />
+              ))}
+            </div>
+          ) : recentContent.length === 0 ? (
+            <div
+              style={{
+                textAlign: "center",
+                padding: 40,
+                color: "var(--text-secondary)",
+              }}
+            >
+              <div style={{ fontSize: 40, marginBottom: 12 }}>📭</div>
+              <p style={{ margin: 0 }}>No content yet. Start by uploading something!</p>
+            </div>
+          ) : (
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              {recentContent.map((item) => (
+                <Link
+                  key={item.id}
+                  href={`/library/${item.id}`}
+                  style={{ textDecoration: "none", color: "inherit" }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      padding: "12px 16px",
+                      borderRadius: 10,
+                      background: "var(--bg-secondary)",
+                      border: "1px solid var(--border-color)",
+                      cursor: "pointer",
+                      transition: "all 0.2s",
+                    }}
+                  >
+                    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                      <span
+                        className={`type-badge ${item.content_type}`}
+                      >
+                        {item.content_type}
+                      </span>
+                      <span style={{ fontSize: 14, fontWeight: 500 }}>
+                        {item.title.length > 40
+                          ? item.title.slice(0, 40) + "..."
+                          : item.title}
+                      </span>
+                    </div>
+                    <span
+                      className="concept-tag"
+                      style={{ fontSize: 11 }}
+                    >
+                      {item.concept_count} concepts
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
