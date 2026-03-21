@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/api";
+import { ClipboardList, Edit3, Link as LinkIcon, FileText, Inbox, Trash2 } from "lucide-react";
 
 interface ContentItem {
   id: number;
@@ -64,7 +65,10 @@ export default function LibraryPage() {
             className={filter === f ? "btn-primary" : "btn-secondary"}
             style={{ textTransform: "capitalize", padding: "8px 18px", fontSize: 13 }}
           >
-            {f === "all" ? "📋 All" : f === "note" ? "📝 Notes" : f === "url" ? "🔗 Articles" : "📄 PDFs"}
+            <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              {f === "all" ? <ClipboardList size={16} /> : f === "note" ? <Edit3 size={16} /> : f === "url" ? <LinkIcon size={16} /> : <FileText size={16} />} 
+              {f === "all" ? "All" : f === "note" ? "Notes" : f === "url" ? "Articles" : "PDFs"}
+            </span>
           </button>
         ))}
       </div>
@@ -78,7 +82,7 @@ export default function LibraryPage() {
         </div>
       ) : filtered.length === 0 ? (
         <div style={{ textAlign: "center", padding: 80, color: "var(--text-secondary)" }}>
-          <div style={{ fontSize: 48, marginBottom: 16 }}>📭</div>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "var(--border-color)" }}><Inbox size={48} /></div>
           <h3 style={{ margin: 0, fontWeight: 600 }}>No content found</h3>
           <p style={{ marginTop: 8 }}>
             {filter !== "all" ? "Try a different filter or " : ""}
@@ -114,7 +118,7 @@ export default function LibraryPage() {
                   }}
                   title="Delete"
                 >
-                  🗑️
+                  <Trash2 size={16} />
                 </button>
               </div>
 

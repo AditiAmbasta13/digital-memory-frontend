@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useRef, useCallback } from "react";
 import { api } from "@/lib/api";
+import { BrainCircuit, Network, Bot, Sparkles, X, ArrowDown, Activity, Target, Zap, BookOpen, Fingerprint, Lightbulb, Compass, Database } from "lucide-react";
 
 interface GraphNode {
   id: string;
@@ -51,6 +52,17 @@ export default function GraphPage() {
   const [explainLoading, setExplainLoading] = useState(false);
   const [explainFetched, setExplainFetched] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  const EXPLANATION_ICONS = [
+    <Activity size={18} key={0} />,
+    <Target size={18} key={1} />,
+    <Zap size={18} key={2} />,
+    <BookOpen size={18} key={3} />,
+    <Fingerprint size={18} key={4} />,
+    <Lightbulb size={18} key={5} />,
+    <Compass size={18} key={6} />,
+    <Database size={18} key={7} />,
+  ];
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const nodesRef = useRef<GraphNode[]>([]);
@@ -457,10 +469,15 @@ export default function GraphPage() {
     <div>
       {/* Header and Controls */}
       <div style={{ marginBottom: 20, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-        <div>
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <h1 style={{ fontSize: 28, fontWeight: 800, margin: 0 }}>
             <span className="gradient-text">Knowledge Graph</span>
           </h1>
+          {documents.length > 0 && (
+            <div style={{ display: "flex", alignItems: "center", gap: 6, color: "var(--text-secondary)", fontSize: 13, padding: "6px 14px", background: "var(--bg-secondary)", border: "1px solid var(--border-color)", borderRadius: 20 }}>
+              Scroll for AI analysis <ArrowDown size={14} className="text-cyan-400" style={{ animation: "float 3s ease-in-out infinite" }} />
+            </div>
+          )}
         </div>
 
         {documents.length > 0 && (
@@ -525,11 +542,11 @@ export default function GraphPage() {
       <div className="glass-card glow-purple" style={{ padding: 4, position: "relative" }}>
         {loading ? (
           <div style={{ height: CANVAS_CSS_H, display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <div className="animate-pulse-glow" style={{ fontSize: 48 }}>🧠</div>
+            <div className="animate-pulse-glow" style={{ display: "flex", justifyContent: "center", color: "var(--accent-purple)" }}><BrainCircuit size={48} /></div>
           </div>
         ) : graphData.nodes.length === 0 ? (
           <div style={{ height: CANVAS_CSS_H, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column" }}>
-            <div style={{ fontSize: 48, marginBottom: 16 }}>🕸️</div>
+            <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "var(--border-color)" }}><Network size={48} /></div>
             <h3 style={{ margin: 0, color: "var(--text-secondary)" }}>No graph data yet</h3>
             <p style={{ color: "var(--text-secondary)", fontSize: 14, marginTop: 8 }}>
               Upload some content to build your knowledge graph
@@ -620,8 +637,8 @@ export default function GraphPage() {
               <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>{selectedNode.label}</h3>
               <button
                 onClick={() => setSelectedNode(null)}
-                style={{ background: "none", border: "none", color: "var(--text-secondary)", cursor: "pointer", fontSize: 18, lineHeight: 1 }}
-              >✕</button>
+                style={{ background: "none", border: "none", color: "var(--text-secondary)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
+              ><X size={18} /></button>
             </div>
             <span className={`type-badge ${selectedNode.type === "document" ? "url" : "note"}`}>
               {selectedNode.type}
@@ -666,7 +683,7 @@ export default function GraphPage() {
         {graphData.nodes.length > 0 && (
           <div className="glass-card" style={{ flex: 1, padding: 24 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 18 }}>
-              <span style={{ fontSize: 22 }}>🤖</span>
+              <span style={{ display: "flex", color: "var(--accent-cyan)" }}><Bot size={22} /></span>
               <div>
                 <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>AI Graph Explanation</h3>
                 <p style={{ margin: 0, fontSize: 12, color: "var(--text-secondary)" }}>
@@ -677,7 +694,7 @@ export default function GraphPage() {
 
             {explainLoading ? (
               <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "20px 0" }}>
-                <div className="animate-pulse-glow" style={{ fontSize: 28 }}>✨</div>
+                <div className="animate-pulse-glow" style={{ display: "flex", color: "var(--accent-cyan)" }}><Sparkles size={28} /></div>
                 <span style={{ color: "var(--text-secondary)", fontSize: 14 }}>Analysing your graph…</span>
               </div>
             ) : explanation.length === 0 ? (
@@ -695,7 +712,7 @@ export default function GraphPage() {
                     }}
                   >
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-                      <span style={{ fontSize: 18 }}>{section.icon}</span>
+                      <span style={{ display: "flex", alignItems: "center", color: section.color }}>{EXPLANATION_ICONS[si % 8]}</span>
                       <span style={{ fontSize: 13, fontWeight: 700, color: section.color }}>{section.category}</span>
                     </div>
                     <ul style={{ margin: 0, padding: "0 0 0 16px", listStyle: "disc" }}>

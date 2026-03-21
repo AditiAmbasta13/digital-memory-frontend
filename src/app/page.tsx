@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/api";
+import { FileText, CheckCircle, CircleDot, Link as LinkIcon, UploadCloud, BrainCircuit, Search, Inbox, Zap, ClipboardList } from "lucide-react";
 
 interface Stats {
   total_documents: number;
@@ -44,10 +45,10 @@ export default function Dashboard() {
   }, []);
 
   const statCards = [
-    { label: "Documents", value: stats?.total_documents ?? 0, icon: "📄", color: "#00d2ff" },
-    { label: "Processed", value: stats?.processed_documents ?? 0, icon: "✅", color: "#00f5d4" },
-    { label: "Graph Nodes", value: stats?.graph_nodes ?? 0, icon: "🔵", color: "#7b2ff7" },
-    { label: "Connections", value: stats?.graph_edges ?? 0, icon: "🔗", color: "#ff6b9d" },
+    { label: "Documents", value: stats?.total_documents ?? 0, icon: <FileText size={28} />, color: "#38bdf8" },
+    { label: "Processed", value: stats?.processed_documents ?? 0, icon: <CheckCircle size={28} />, color: "#0ea5e9" },
+    { label: "Graph Nodes", value: stats?.graph_nodes ?? 0, icon: <CircleDot size={28} />, color: "#3b82f6" },
+    { label: "Connections", value: stats?.graph_edges ?? 0, icon: <LinkIcon size={28} />, color: "#2563eb" },
   ];
 
   return (
@@ -122,8 +123,8 @@ export default function Dashboard() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
         {/* Quick Actions */}
         <div className="glass-card" style={{ padding: 28 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 20, margin: "0 0 20px" }}>
-            ⚡ Quick Actions
+          <h2 style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 18, fontWeight: 700, marginBottom: 20, margin: "0 0 20px" }}>
+            <Zap size={20} className="text-cyan-400" /> Quick Actions
           </h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <Link href="/upload" style={{ textDecoration: "none" }}>
@@ -139,7 +140,7 @@ export default function Dashboard() {
                   transition: "transform 0.2s",
                 }}
               >
-                <span style={{ fontSize: 24 }}>📤</span>
+                <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, borderRadius: 10, background: "rgba(56, 189, 248, 0.1)", color: "#38bdf8" }}><UploadCloud size={24} /></span>
                 <div>
                   <div style={{ fontWeight: 600, fontSize: 14 }}>Upload Content</div>
                   <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>
@@ -161,7 +162,7 @@ export default function Dashboard() {
                   transition: "transform 0.2s",
                 }}
               >
-                <span style={{ fontSize: 24 }}>🧠</span>
+                <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, borderRadius: 10, background: "rgba(59, 130, 246, 0.1)", color: "#3b82f6" }}><BrainCircuit size={24} /></span>
                 <div>
                   <div style={{ fontWeight: 600, fontSize: 14 }}>Explore Knowledge Graph</div>
                   <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>
@@ -183,7 +184,7 @@ export default function Dashboard() {
                   transition: "transform 0.2s",
                 }}
               >
-                <span style={{ fontSize: 24 }}>🔍</span>
+                <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, borderRadius: 10, background: "rgba(37, 99, 235, 0.1)", color: "#2563eb" }}><Search size={24} /></span>
                 <div>
                   <div style={{ fontWeight: 600, fontSize: 14 }}>Semantic Search</div>
                   <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>
@@ -197,8 +198,8 @@ export default function Dashboard() {
 
         {/* Recent Content */}
         <div className="glass-card" style={{ padding: 28 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 20, margin: "0 0 20px" }}>
-            📋 Recent Content
+          <h2 style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 18, fontWeight: 700, marginBottom: 20, margin: "0 0 20px" }}>
+            <ClipboardList size={20} className="text-blue-400" /> Recent Content
           </h2>
           {loading ? (
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -214,7 +215,7 @@ export default function Dashboard() {
                 color: "var(--text-secondary)",
               }}
             >
-              <div style={{ fontSize: 40, marginBottom: 12 }}>📭</div>
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: 12, color: "var(--border-color)" }}><Inbox size={48} /></div>
               <p style={{ margin: 0 }}>No content yet. Start by uploading something!</p>
             </div>
           ) : (

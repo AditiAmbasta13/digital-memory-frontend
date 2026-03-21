@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef } from "react";
 import { api } from "@/lib/api";
+import { FileText, Link as LinkIcon, Edit3, CheckCircle, FileUp, Loader, AlertCircle } from "lucide-react";
 
 type UploadType = "note" | "url" | "pdf";
 
@@ -59,10 +60,10 @@ export default function UploadPage() {
     }
   };
 
-  const tabs: { type: UploadType; label: string; icon: string }[] = [
-    { type: "note", label: "Note", icon: "📝" },
-    { type: "url", label: "Article URL", icon: "🔗" },
-    { type: "pdf", label: "PDF Upload", icon: "📄" },
+  const tabs: { type: UploadType; label: string; icon: React.ReactNode }[] = [
+    { type: "note", label: "Note", icon: <Edit3 size={18} /> },
+    { type: "url", label: "Article URL", icon: <LinkIcon size={18} /> },
+    { type: "pdf", label: "PDF Upload", icon: <FileText size={18} /> },
   ];
 
   return (
@@ -202,8 +203,8 @@ export default function UploadPage() {
                   }
                 }}
               />
-              <div style={{ fontSize: 40, marginBottom: 12 }}>
-                {selectedFile ? "✅" : "📄"}
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: 12, color: selectedFile ? "var(--accent-green)" : "var(--text-secondary)" }}>
+                {selectedFile ? <CheckCircle size={48} /> : <FileUp size={48} />}
               </div>
               <p style={{ margin: 0, fontWeight: 600, fontSize: 15 }}>
                 {selectedFile
@@ -233,7 +234,7 @@ export default function UploadPage() {
         >
           {loading ? (
             <span style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
-              <span className="animate-pulse-glow">⚙️</span> Processing with AI...
+              <Loader size={20} className="animate-spin" /> Processing with AI...
             </span>
           ) : (
             "Upload & Process"
@@ -253,7 +254,7 @@ export default function UploadPage() {
               fontSize: 14,
             }}
           >
-            ❌ {error}
+            <AlertCircle size={18} style={{ display: "inline-block", verticalAlign: "middle", marginRight: 8 }} /> {error}
           </div>
         )}
 
@@ -271,7 +272,7 @@ export default function UploadPage() {
             <h3
               style={{ margin: "0 0 12px", fontSize: 16, fontWeight: 700, color: "var(--accent-green)" }}
             >
-              ✅ Processed Successfully
+              <CheckCircle size={18} style={{ display: "inline-block", verticalAlign: "middle", marginRight: 8 }} /> Processed Successfully
             </h3>
             <p style={{ fontSize: 14, margin: "0 0 12px", color: "var(--text-secondary)" }}>
               {result.summary?.slice(0, 200)}...

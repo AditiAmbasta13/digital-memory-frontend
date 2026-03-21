@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/api";
+import { Search, Loader, SearchX, Lightbulb, MessageSquare, Target, RefreshCw, BarChart2 } from "lucide-react";
 
 interface SearchResult {
   document_id: number;
@@ -94,7 +95,9 @@ export default function SearchPage() {
             whiteSpace: "nowrap",
           }}
         >
-          {loading ? "🔄" : "🔍"} Search
+          <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            {loading ? <Loader size={18} className="animate-spin" /> : <Search size={18} />} Search
+          </span>
         </button>
       </div>
 
@@ -107,7 +110,7 @@ export default function SearchPage() {
         </div>
       ) : searched && results.length === 0 ? (
         <div style={{ textAlign: "center", padding: 60 }}>
-          <div style={{ fontSize: 48, marginBottom: 16 }}>🔍</div>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 16, color: "var(--border-color)" }}><SearchX size={48} /></div>
           <h3 style={{ margin: 0, color: "var(--text-secondary)" }}>No results found</h3>
           <p style={{ color: "var(--text-secondary)", fontSize: 14, marginTop: 8 }}>
             Try a different search query or upload more content
@@ -202,7 +205,7 @@ export default function SearchPage() {
       {/* Search Tips */}
       {!searched && (
         <div className="glass-card" style={{ padding: 28, marginTop: 20 }}>
-          <h3 style={{ fontSize: 15, fontWeight: 700, margin: "0 0 16px" }}>💡 Search Tips</h3>
+          <h3 style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 15, fontWeight: 700, margin: "0 0 16px" }}><Lightbulb size={18} className="text-yellow-400" /> Search Tips</h3>
           <div
             style={{
               display: "grid",
@@ -211,10 +214,10 @@ export default function SearchPage() {
             }}
           >
             {[
-              { icon: "🗣️", title: "Natural Language", desc: "Ask questions like you normally would" },
-              { icon: "🎯", title: "Be Specific", desc: "More specific queries yield better results" },
-              { icon: "🔄", title: "Try Synonyms", desc: "Different words can find different results" },
-              { icon: "📊", title: "Score Matters", desc: "Higher scores = more relevant matches" },
+              { icon: <MessageSquare size={22} className="text-blue-400" />, title: "Natural Language", desc: "Ask questions like you normally would" },
+              { icon: <Target size={22} className="text-red-400" />, title: "Be Specific", desc: "More specific queries yield better results" },
+              { icon: <RefreshCw size={22} className="text-green-400" />, title: "Try Synonyms", desc: "Different words can find different results" },
+              { icon: <BarChart2 size={22} className="text-purple-400" />, title: "Score Matters", desc: "Higher scores = more relevant matches" },
             ].map((tip, i) => (
               <div
                 key={i}
@@ -227,7 +230,7 @@ export default function SearchPage() {
                   border: "1px solid var(--border-color)",
                 }}
               >
-                <span style={{ fontSize: 22 }}>{tip.icon}</span>
+                <span style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>{tip.icon}</span>
                 <div>
                   <div style={{ fontWeight: 600, fontSize: 13 }}>{tip.title}</div>
                   <div style={{ fontSize: 12, color: "var(--text-secondary)", marginTop: 2 }}>{tip.desc}</div>

@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #0a0a1a;
-  --bg-secondary: #111128;
-  --bg-card: #15152e;
-  --bg-card-hover: #1a1a3e;
+  --bg-primary: #0a0e17;
+  --bg-secondary: #111827;
+  --bg-card: #1f2937;
+  --bg-card-hover: #374151;
   --accent-cyan: #00d2ff;
   --accent-purple: #7b2ff7;
   --accent-pink: #ff6b9d;
   --accent-green: #00f5d4;
-  --text-primary: #f0f0ff;
-  --text-secondary: #8888aa;
-  --border-color: #2a2a4a;
-  --gradient-1: linear-gradient(135deg, #00d2ff 0%, #7b2ff7 100%);
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --gradient-1: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
   --gradient-2: linear-gradient(135deg, #7b2ff7 0%, #ff6b9d 100%);
-  --gradient-3: linear-gradient(135deg, #00f5d4 0%, #00d2ff 100%);
-  --glass-bg: rgba(21, 21, 46, 0.7);
+  --gradient-3: linear-gradient(135deg, #a8ff78 0%, #78ffd6 100%);
+  --glass-bg: rgba(17, 24, 39, 0.7);
   --glass-border: rgba(255, 255, 255, 0.08);
 }
 
@@ -26,7 +26,8 @@
 body {
   background: var(--bg-primary);
   color: var(--text-primary);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Upgraded font to something cleaner and more modern! */
+  font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
   margin: 0;
   min-height: 100vh;
 }
@@ -55,8 +56,8 @@ body {
   transition: all 0.3s ease;
 }
 .glass-card:hover {
-  border-color: rgba(0, 210, 255, 0.2);
-  box-shadow: 0 8px 32px rgba(0, 210, 255, 0.08);
+  border-color: rgba(0, 210, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 210, 255, 0.15);
 }
 
 /* Gradient text */
@@ -76,10 +77,10 @@ body {
 
 /* Glow effects */
 .glow-cyan {
-  box-shadow: 0 0 20px rgba(0, 210, 255, 0.15), 0 0 60px rgba(0, 210, 255, 0.05);
+  box-shadow: 0 0 20px rgba(0, 210, 255, 0.2), 0 0 60px rgba(0, 210, 255, 0.1);
 }
 .glow-purple {
-  box-shadow: 0 0 20px rgba(123, 47, 247, 0.15), 0 0 60px rgba(123, 47, 247, 0.05);
+  box-shadow: 0 0 20px rgba(123, 47, 247, 0.2), 0 0 60px rgba(123, 47, 247, 0.1);
 }
 
 /* Animated gradient border */
@@ -96,6 +97,7 @@ body {
   border-radius: 16px;
   background: var(--gradient-1);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;

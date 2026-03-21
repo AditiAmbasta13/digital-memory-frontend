@@ -3,12 +3,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
 
+import { LayoutDashboard, UploadCloud, Library, Network, Search, BrainCircuit } from "lucide-react";
+
 const navItems = [
-  { href: "/", label: "Dashboard", icon: "⚡" },
-  { href: "/upload", label: "Upload", icon: "📤" },
-  { href: "/library", label: "Library", icon: "📚" },
-  { href: "/graph", label: "Knowledge Graph", icon: "🧠" },
-  { href: "/search", label: "Search", icon: "🔍" },
+  { href: "/", label: "Dashboard", icon: <LayoutDashboard size={18} /> },
+  { href: "/upload", label: "Upload", icon: <UploadCloud size={18} /> },
+  { href: "/library", label: "Library", icon: <Library size={18} /> },
+  { href: "/graph", label: "Knowledge Graph", icon: <Network size={18} /> },
+  { href: "/search", label: "Search", icon: <Search size={18} /> },
 ];
 
 export default function Sidebar() {
@@ -45,7 +47,7 @@ export default function Sidebar() {
               fontSize: 20,
             }}
           >
-            🧠
+            <BrainCircuit size={22} color="white" />
           </div>
           <div>
             <h1
