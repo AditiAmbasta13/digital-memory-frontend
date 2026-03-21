@@ -1,6 +1,7 @@
 # 🧠 Digital Memory — Frontend
 
 **Live Demo:** [https://digital-memory-web.vercel.app](https://digital-memory-web.vercel.app)
+**Backend Githib:** [https://github.com/AditiAmbasta13/digital-memory-backend](https://github.com/AditiAmbasta13/digital-memory-backend)
 
 **Digital Memory** is a Next.js (App Router) based frontend application that provides a sleek, modern glassmorphism UI for interacting with the Digital Memory backend. It visualizes concepts scraped from your documents or notes into a robust Knowledge Graph.
 
