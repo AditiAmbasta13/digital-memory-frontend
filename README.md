@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🧠 Digital Memory — Frontend
 
-## Getting Started
+**Live Demo:** [https://digital-memory-frontend.vercel.app](https://digital-memory-frontend.vercel.app)
 
-First, run the development server:
+**Digital Memory** is a Next.js (App Router) based frontend application that provides a sleek, modern glassmorphism UI for interacting with the Digital Memory backend. It visualizes concepts scraped from your documents or notes into a robust Knowledge Graph.
+
+## 🚀 Quick Start
+
+Ensure you have Node.js installed, then run the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Tech Stack & Libraries
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Framework:** [Next.js](https://nextjs.org/) (App Router, TypeScript)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) with custom gradient aesthetics.
+- **Icons:** [Lucide React](https://lucide.dev/)
+- **Data Visualization:** `react-force-graph-2d` for interactive node/edge rendering.
+- **Animation:** Micro-interactions mapped via standard CSS transitions & layout mapping.
 
-## Learn More
+## 🔗 Environment Setup
 
-To learn more about Next.js, take a look at the following resources:
+To connect to your backend, create a `.env.local` file at the root of this `frontend` directory containing:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+# URL for the FastAPI backend API
+NEXT_PUBLIC_API_URL=http://localhost:8000
+# Name of the app shown in UI
+NEXT_PUBLIC_APP_NAME="Digital Memory System"
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🏗️ Architecture
 
-## Deploy on Vercel
+```mermaid
+graph TD;
+    UI[Dashboard & UI] --> Layout[Sidebar / Global Layout];
+    UI --> GraphView[Interactive Knowledge Graph];
+    UI --> Upload[Drag & Drop Uploader];
+    
+    GraphView --> API[api.ts Wrapper];
+    Upload --> API;
+    
+    API -.-> Backend((FastAPI Backend));
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🌐 Endpoints Used
+The frontend expects a few core routes from the backend:
+- `POST /api/content/upload` — Ingests PDFs, URLs, or Texts.
+- `GET /api/graph` — Fetches current nodes and semantic links.
+- `GET /api/search` — Runs natural language queries to ChromaDB.
+- `GET /api/content/files/{id}` — Streams stored PDFs back to the UI.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For more details on the complete system pipeline, see the backend repository.
